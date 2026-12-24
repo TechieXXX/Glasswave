@@ -103,8 +103,11 @@ fun App(vm: MainViewModel, ps: PlayerState, openInBrowser: (String) -> Unit, ope
 
 
     val lifecycle = @Suppress("DEPRECATION") androidx.compose.ui.platform.LocalLifecycleOwner.current.lifecycle
-    // GEM Music: no update checks and no usage reporting. Sync reconnects occasionally.
+    // GEM updater: one quiet check at most every 12 hours on open, no polling loop.
+    // No usage reporting. Sync reconnects occasionally.
     LaunchedEffect(Unit) {
+        Updater.checkIfDue()
+        Updater.checkWhatsNew()
         while (true) {
             Sync.start()
             delay(20 * 60_000L)
@@ -261,8 +264,22 @@ fun App(vm: MainViewModel, ps: PlayerState, openInBrowser: (String) -> Unit, ope
             vm.open(Route.Online(item))
         }
 
-        // "What's new" after an update: a small card at the top, once.
-        // No update cards in GEM Music.
+        // GEM update banner + "What's new" card, at the top over the app.
+        Column(
+            Modifier.align(Alignment.TopCenter).statusBarsPadding()
+                .padding(horizontal = 14.dp, vertical = 10.dp).widthIn(max = 560.dp),
+        ) {
+            AnimatedVisibility(
+                visible = Updater.bannerVisible,
+                enter = slideInVertically(smooth(220)) { -it } + fadeIn(smooth(200)),
+                exit = slideOutVertically(smooth(200)) { -it } + fadeOut(smooth(160)),
+            ) { GemUpdateBanner() }
+            AnimatedVisibility(
+                visible = Updater.whatsNew != null && !Updater.bannerVisible,
+                enter = slideInVertically(smooth(220)) { -it } + fadeIn(smooth(200)),
+                exit = slideOutVertically(smooth(200)) { -it } + fadeOut(smooth(160)),
+            ) { GemWhatsNewCard() }
+        }
 
         // Opening intro, once per launch (not again on rotation).
         var intro by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(true) }

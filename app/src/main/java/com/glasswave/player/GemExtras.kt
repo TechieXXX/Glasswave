@@ -155,3 +155,117 @@ private fun QuickCard(label: String, sub: String, icon: ImageVector, enabled: Bo
         }
     }
 }
+
+/**
+ * GEM update banner: shows on every phone when GEM publishes a newer release on
+ * GitHub (TechieXXX/Glasswave). Tapping Update downloads the APK with progress,
+ * then Android's installer asks the user to confirm. "Later" hides this version.
+ */
+@Composable
+fun GemUpdateBanner(modifier: Modifier = Modifier) {
+    val ctx = LocalContext.current
+    val rel = Updater.available
+    if (rel == null || !Updater.bannerVisible) return
+    val pct = Updater.progress?.let { (it * 100).toInt() }
+    Column(
+        modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(22.dp))
+            .background(
+                Brush.linearGradient(
+                    listOf(Color(0xFF0B2417).copy(alpha = 0.92f), Color.Black.copy(alpha = 0.88f)),
+                ),
+            )
+            .border(1.dp, GemGreen.copy(alpha = 0.45f), RoundedCornerShape(22.dp))
+            .padding(16.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            GemLogo(42.dp, 12.dp)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                GText("GEM Music ${rel.version} is out", 16, Color.White, FontWeight.Bold, 1)
+                GText(
+                    when {
+                        pct != null -> "Downloading update… $pct%"
+                        Updater.ready != null -> "Downloaded. Tap Install to finish."
+                        else -> "New update by GEM. Your songs and settings stay."
+                    },
+                    13, Dim, maxLines = 2,
+                )
+            }
+        }
+        Updater.highlights(rel.notes, 3).forEach { line ->
+            Spacer(Modifier.height(6.dp))
+            GText("•  $line", 13, Color.White.copy(alpha = 0.85f), maxLines = 2)
+        }
+        if (pct != null) {
+            Spacer(Modifier.height(12.dp))
+            Box(
+                Modifier.fillMaxWidth().height(6.dp).clip(CircleShape)
+                    .background(Color.White.copy(alpha = 0.15f)),
+            ) {
+                Box(
+                    Modifier.fillMaxWidth((Updater.progress ?: 0f).coerceIn(0f, 1f))
+                        .height(6.dp).clip(CircleShape).background(GemGreen),
+                )
+            }
+        }
+        Updater.status?.let {
+            Spacer(Modifier.height(8.dp))
+            GText(it, 13, GemGreen, maxLines = 2)
+        }
+        Spacer(Modifier.height(14.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Box(
+                Modifier.weight(1f).height(46.dp).clip(CircleShape).background(GemGreen)
+                    .pressable(0.97f, enabled = pct == null) { Updater.install(ctx) },
+                contentAlignment = Alignment.Center,
+            ) {
+                GText(
+                    when {
+                        pct != null -> "Downloading $pct%"
+                        Updater.ready != null -> "Install update"
+                        else -> "Update now"
+                    },
+                    15, Color.Black, FontWeight.Bold, 1,
+                )
+            }
+            Box(
+                Modifier.height(46.dp).clip(CircleShape)
+                    .background(Color.White.copy(alpha = 0.10f))
+                    .border(1.dp, Color.White.copy(alpha = 0.18f), CircleShape)
+                    .pressable(0.97f) { Updater.dismissBanner() }
+                    .padding(horizontal = 20.dp),
+                contentAlignment = Alignment.Center,
+            ) { GText("Later", 15, Color.White, FontWeight.SemiBold, 1) }
+        }
+    }
+}
+
+/** Shown once after updating: what GEM changed in this version. */
+@Composable
+fun GemWhatsNewCard(modifier: Modifier = Modifier) {
+    val wn = Updater.whatsNew ?: return
+    Column(
+        modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(22.dp))
+            .background(Color.Black.copy(alpha = 0.88f))
+            .border(1.dp, GemGreen.copy(alpha = 0.40f), RoundedCornerShape(22.dp))
+            .padding(16.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            GemLogo(38.dp, 11.dp)
+            Spacer(Modifier.width(12.dp))
+            GText("What's new in GEM Music ${wn.version}", 16, Color.White, FontWeight.Bold, 1)
+        }
+        wn.lines.forEach { line ->
+            Spacer(Modifier.height(6.dp))
+            GText("•  $line", 13, Color.White.copy(alpha = 0.88f), maxLines = 2)
+        }
+        Spacer(Modifier.height(12.dp))
+        Box(
+            Modifier.fillMaxWidth().height(44.dp).clip(CircleShape).background(GemGreen)
+                .pressable(0.97f) { Updater.dismissWhatsNew() },
+            contentAlignment = Alignment.Center,
+        ) { GText("Nice", 15, Color.Black, FontWeight.Bold, 1) }
+    }
+}

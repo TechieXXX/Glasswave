@@ -491,10 +491,34 @@ private fun General(c: ScreenCtx) {
                 Column {
                     GText("GEM Music ${Updater.currentVersion()}", 17, weight = FontWeight.Bold)
                     GText("Author: GEM", 14, GemGreen, FontWeight.SemiBold)
-                    GText("Updates are off. This build stays as shipped.", 13, Dim)
+                    GText("Updates come from GEM on GitHub. Everyone gets them.", 13, Dim)
                 }
             }
             Spacer(Modifier.height(14.dp))
+            val rel = Updater.available
+            val pct = Updater.progress?.let { (it * 100).toInt() }
+            if (rel != null) {
+                GText("GEM Music ${rel.version} is available", 15, GemGreen, FontWeight.Bold)
+                Spacer(Modifier.height(8.dp))
+                GlassButton(
+                    when {
+                        pct != null -> "Downloading update… $pct%"
+                        Updater.ready != null -> "Install GEM Music ${rel.version}"
+                        else -> "Update to ${rel.version}"
+                    },
+                    c.bg, accent = true,
+                ) { if (pct == null) Updater.install(ctx) }
+            } else {
+                GlassButton(
+                    if (Updater.checking) "Checking for updates…" else "Check for updates",
+                    c.bg, accent = true,
+                ) { Updater.check(tell = true) }
+            }
+            Updater.status?.let {
+                Spacer(Modifier.height(8.dp))
+                GText(it, 13, Dim)
+            }
+            Spacer(Modifier.height(8.dp))
             GlassButton("WhatsApp GEM · ${Credits.WHATSAPP}", c.bg, accent = true) {
                 runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(Credits.WHATSAPP_LINK))) }
             }
@@ -507,7 +531,7 @@ private fun General(c: ScreenCtx) {
     Group("Battery") {
         SwitchRow("GEM Battery Saver", "Calmer motion, lighter artwork and no background reporting. Recommended.", Settings.batterySaver) { Settings.updateBatterySaver(it) }
     }
-    Note("GEM Music makes no update checks and sends no usage reports.")
+    Note("GEM Music checks for GEM updates at most every 12 hours when opened, downloads only when you tap Update, and sends no usage reports.")
     Performance(c)
 }
 
