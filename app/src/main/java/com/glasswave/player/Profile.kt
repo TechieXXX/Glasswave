@@ -99,7 +99,7 @@ object Profile {
                     prefs.edit().putString("name", a.name).putString("handle", a.handle).putString("photo", a.photo).apply()
                 }
             } catch (e: Exception) {
-                android.util.Log.w("Glasswave", "Account lookup failed", e)
+                android.util.Log.w("GEM Music", "Account lookup failed", e)
             } finally {
                 fetching = false
             }
@@ -128,7 +128,7 @@ fun UpdateButton(size: Dp = 40.dp) {
     LaunchedEffect(Updater.checking) {
         if (asked && !Updater.checking) {
             asked = false
-            val msg = if (Updater.available != null) "Glasswave ${Updater.available?.version} is ready. Tap again to install." else Updater.status
+            val msg = if (Updater.available != null) "GEM Music ${Updater.available?.version} is ready. Tap again to install." else Updater.status
             msg?.let { Toast.makeText(ctx, it, Toast.LENGTH_SHORT).show() }
         }
     }
@@ -256,7 +256,7 @@ private fun BoxScope.ProfileBody(c: ScreenCtx, page: Backdrop, onClose: () -> Un
         ProfileRow(Icons.Rounded.Sync, "Sync playlists now", syncNote) { if (!vm.syncing) vm.syncAll() }
         ProfileRow(Icons.Rounded.Settings, "Accounts & settings") { go { vm.openSettings("ACCOUNTS") } }
         Spacer(Modifier.height(6.dp))
-        GText("Glasswave ${Updater.currentVersion()} · ${Credits.LINE}", 12, Faint, modifier = Modifier.align(Alignment.CenterHorizontally))
+        GText("GEM Music ${Updater.currentVersion()} · ${Credits.LINE}", 12, Faint, modifier = Modifier.align(Alignment.CenterHorizontally))
     }
 }
 
@@ -301,7 +301,7 @@ private fun ago(t: Long): String {
 /* ---------------- Player: the lyrics button ---------------- */
 
 /**
- * The lyrics button, drawn just for Glasswave: three lyric lines in a round button, with the top
+ * The lyrics button, drawn just for GEM Music: three lyric lines in a round button, with the top
  * line filling up in the cover's colour while the song plays, like a line being sung.
  */
 @Composable

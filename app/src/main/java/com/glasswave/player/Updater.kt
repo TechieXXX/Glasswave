@@ -27,7 +27,7 @@ import org.json.JSONObject
  * (which asks you to confirm, then reinstalls over the current version, keeping your data).
  */
 object Updater {
-    private const val REPO = "uronlynonny/Glasswave"
+    private const val REPO = "TechieXXX/Glasswave"
     private const val LATEST = "https://api.github.com/repos/$REPO/releases/latest"
 
     class Release(val version: String, val notes: String, val apkUrl: String, val size: Long)

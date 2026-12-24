@@ -489,7 +489,7 @@ private fun General(c: ScreenCtx) {
             val p = Updater.progress
             when {
                 r != null -> {
-                    GText("Glasswave ${r.version} is out", 16, weight = FontWeight.SemiBold)
+                    GText("GEM Music ${r.version} is out", 16, weight = FontWeight.SemiBold)
                     if (r.notes.isNotBlank()) {
                         Spacer(Modifier.height(4.dp))
                         GText(r.notes.trim(), 13, Dim, maxLines = 8)
@@ -506,8 +506,8 @@ private fun General(c: ScreenCtx) {
                     }
                 }
                 else -> {
-                    GText("Glasswave ${Updater.currentVersion()}", 16, weight = FontWeight.SemiBold)
-                    GText("Glasswave checks for new versions when it opens.", 13, Dim)
+                    GText("GEM Music ${Updater.currentVersion()}", 16, weight = FontWeight.SemiBold)
+                    GText("GEM Music checks for new versions when it opens.", 13, Dim)
                     Spacer(Modifier.height(12.dp))
                     GlassButton(if (Updater.checking) "Checking…" else "Check for updates", c.bg) { Updater.check(tell = true) }
                 }
@@ -518,11 +518,11 @@ private fun General(c: ScreenCtx) {
             }
         }
     }
-    Note("Updates come straight from the Glasswave releases page on GitHub. Android asks you to confirm each install; your songs and settings stay.")
-    Group("Help make Glasswave better") {
+    Note("Updates come straight from the GEM Music releases page on GitHub. Android asks you to confirm each install; your songs and settings stay.")
+    Group("Help make GEM Music better") {
         Box(Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp)) { HelpArt(c.ps.playing, Settings.reportProblems, Settings.countMe) }
         SwitchRow("Report songs that won't play", "Sends nonny dev the song, the error, your phone model and the app version so it gets fixed. Nothing about you.", Settings.reportProblems) { Settings.updateReportProblems(it) }
-        SwitchRow("Count me in usage numbers", "Tells nonny dev this copy of Glasswave is being used (a random number, nothing about you): once a day, and every few minutes while it's open or playing, so we know how many people listen.", Settings.countMe) { Settings.updateCountMe(it) }
+        SwitchRow("Count me in usage numbers", "Tells nonny dev this copy of GEM Music is being used (a random number, nothing about you): once a day, and every few minutes while it's open or playing, so we know how many people listen.", Settings.countMe) { Settings.updateCountMe(it) }
     }
     Note("Nothing about you is ever included: no name, no account.")
     Performance(c)
@@ -568,7 +568,7 @@ private fun Look(c: ScreenCtx) {
         Divider()
         ResetColours()
     }
-    Note("On: the background, buttons, lyrics and visualizer change with each song's cover. Off: the whole app stays one plain colour you pick (lime is Glasswave's own look).")
+    Note("On: the background, buttons, lyrics and visualizer change with each song's cover. Off: the whole app stays one plain colour you pick (lime is GEM Music's own look).")
     Group("Wallpaper") {
         Box(Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp)) { WallpaperArt(c.ps.playing, Settings.wallpaper != null, Settings.wallpaperBlur, Settings.wallpaperDim, Settings.colorStrength, Settings.glassOpacity) }
         val pick = androidx.activity.compose.rememberLauncherForActivityResult(
@@ -714,9 +714,9 @@ private fun Audio(c: ScreenCtx) {
     Group("Playback") {
         Box(Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp)) { PlaybackArt(c.ps.playing, Settings.autoplay) }
         SwitchRow("Autoplay", "When the queue ends, keep playing similar songs.", Settings.autoplay) { Settings.updateAutoplay(it) }
-        SwitchRow("Smart order", "Songs Glasswave picks for you come in an order you're likelier to enjoy, learned from what you play and skip. It stays on this device.", Settings.smartOrder) { Settings.updateSmartOrder(it) }
-        SwitchRow("Pause for other apps", "When a video or another app starts playing sound, Glasswave pauses, then carries on when it stops.", Settings.pauseForOthers) { Settings.updatePauseForOthers(it) }
-        SwitchRow("Remember what was playing", "When you open Glasswave again, the last song is waiting where you left off. Just tap play.", Settings.rememberPlaying) {
+        SwitchRow("Smart order", "Songs GEM Music picks for you come in an order you're likelier to enjoy, learned from what you play and skip. It stays on this device.", Settings.smartOrder) { Settings.updateSmartOrder(it) }
+        SwitchRow("Pause for other apps", "When a video or another app starts playing sound, GEM Music pauses, then carries on when it stops.", Settings.pauseForOthers) { Settings.updatePauseForOthers(it) }
+        SwitchRow("Remember what was playing", "When you open GEM Music again, the last song is waiting where you left off. Just tap play.", Settings.rememberPlaying) {
             Settings.updateRememberPlaying(it)
         }
         Divider()
@@ -735,7 +735,7 @@ private fun Performance(c: ScreenCtx) {
         Box(Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp)) { FrameRateArt(c.ps.playing, Settings.frameRate.hz.toInt()) }
         Choices(FrameRate.entries, Settings.frameRate, { it.label }, { it.detail }) { Settings.updateFrameRate(it) }
     }
-    Note("Your screen may not offer every rate; Glasswave picks the closest one it has, never above your choice.")
+    Note("Your screen may not offer every rate; GEM Music picks the closest one it has, never above your choice.")
     Group {
         SwitchRow(
             "High performance mode",
@@ -743,7 +743,7 @@ private fun Performance(c: ScreenCtx) {
             Settings.highPerformance,
         ) { Settings.updateHighPerformance(it) }
     }
-    Note("Keeping more covers loaded takes effect the next time Glasswave starts.")
+    Note("Keeping more covers loaded takes effect the next time GEM Music starts.")
 }
 
 @Composable
@@ -767,7 +767,7 @@ private fun AccountsPage(c: ScreenCtx) {
             Box(Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp)) { DevicesArt(c.ps.playing, if (Settings.syncDevices) Sync.devices.size else 0) }
             SwitchRow(
                 "Sync with your phone and PC",
-                "Glasswave on your other devices, signed in to this YouTube Music account, shares listening stats and can play, pause and move music between them.",
+                "GEM Music on your other devices, signed in to this YouTube Music account, shares listening stats and can play, pause and move music between them.",
                 Settings.syncDevices,
             ) { Settings.updateSyncDevices(it) }
         }
@@ -836,7 +836,7 @@ private fun AccountsPage(c: ScreenCtx) {
                 SpotifyStep(1, "Open Spotify's developer page and log in with your Spotify account. Accept the terms if asked.") {
                     GlassButton("Open page", c.bg) { c.openInBrowser("https://developer.spotify.com/dashboard/create") }
                 }
-                SpotifyStep(2, "Fill in Create app: any name (e.g. Glasswave) and description. For Redirect URI, paste this and tap Add. Tick Web API, agree, then Save.") {
+                SpotifyStep(2, "Fill in Create app: any name (e.g. GEM Music) and description. For Redirect URI, paste this and tap Add. Tick Web API, agree, then Save.") {
                     GlassButton("Copy redirect URI", c.bg) {
                         clip.setText(androidx.compose.ui.text.AnnotatedString(SpotifyApi.REDIRECT))
                         Menus.say("Copied the redirect URI")
@@ -898,7 +898,7 @@ private fun SyncPage(c: ScreenCtx) {
             GlassButton(if (vm.syncing) "Syncing..." else "Sync now", c.bg, accent = true, icon = Icons.Rounded.Sync) { vm.syncAll() }
         }
     }
-    Note("Glasswave also syncs by itself when you open it, if the last sync was over 12 hours ago.")
+    Note("GEM Music also syncs by itself when you open it, if the last sync was over 12 hours ago.")
 }
 
 @Composable
@@ -949,7 +949,7 @@ private fun StoragePage(c: ScreenCtx) {
         Box(Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp)) { CacheSpaceArt(c.ps.playing, (Settings.cacheSize.ordinal + 1) / 5f) }
         Choices(CacheSize.entries, Settings.cacheSize, { it.label }, { "" }) { Settings.updateCacheSize(it) }
     }
-    Note("A new size takes effect the next time Glasswave starts.")
+    Note("A new size takes effect the next time GEM Music starts.")
     Group("Privacy") {
         Box(Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp)) { PrivacyArt(c.ps.playing, Settings.keepHistory) }
         SwitchRow("Remember what I play", "Powers \"Recently played\" on Home. Stays on this phone.", Settings.keepHistory) { Settings.updateKeepHistory(it) }
@@ -967,7 +967,7 @@ private fun About(c: ScreenCtx) {
     val ctx = LocalContext.current
     Group {
         Column(Modifier.padding(18.dp)) {
-            GText("Glasswave " + Updater.currentVersion(), 18, weight = FontWeight.Bold)
+            GText("GEM Music " + Updater.currentVersion(), 18, weight = FontWeight.Bold)
             GText("Made by " + Credits.AUTHOR, 14, CoverTint.accent, FontWeight.SemiBold)
             GText(Credits.COPYRIGHT, 12, Faint)
             Spacer(Modifier.height(6.dp))
@@ -1138,7 +1138,7 @@ private fun YtLoginWeb(email: String, onCookie: (String) -> Unit) {
                 Spacer(Modifier.height(10.dp))
                 GText(
                     "Sometimes Google is extra careful with sign-in screens inside apps. Your account is safe: " +
-                        "Glasswave only keeps the sign-in on this phone to load your music. Trying again usually works, " +
+                        "GEM Music only keeps the sign-in on this phone to load your music. Trying again usually works, " +
                         "especially after a minute or on Wi-Fi.",
                     15, Dim,
                 )
@@ -1166,7 +1166,7 @@ private fun SoundPage(c: ScreenCtx) {
         Spacer(Modifier.height(10.dp))
     }
     Note("Drag the points on the curve, or pick a ready-made sound. Moving a point turns the equalizer on.")
-    // Puts the music around you on headphones (Glasswave's own, so it works on every phone).
+    // Puts the music around you on headphones (GEM Music's own, so it works on every phone).
     Group("Spatial audio") {
         Box(Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp)) { SpatialArt(c.ps.playing) }
         Choices(Spatial.entries, Sound.spatial, { it.label }, { it.about }) { Sound.updateSpatial(it) }
@@ -1209,9 +1209,9 @@ private fun SoundPage(c: ScreenCtx) {
     }
     Group {
         NavRow("Reset all sound settings", "Back to how the song was recorded", Icons.Rounded.Sync, Color.Transparent) { Sound.resetAll(); c.ps.changeSpeed(1f) }
-        NavRow("Phone's own equalizer", "Opens your phone's sound settings for Glasswave, if it has them", Icons.Rounded.Equalizer, Color.Transparent, onClick = c.openEqualizer)
+        NavRow("Phone's own equalizer", "Opens your phone's sound settings for GEM Music, if it has them", Icons.Rounded.Equalizer, Color.Transparent, onClick = c.openEqualizer)
     }
-    Note("Everything here works inside Glasswave, on every phone, and during Automix too.")
+    Note("Everything here works inside GEM Music, on every phone, and during Automix too.")
 }
 
 private fun pct(v: Float) = if (v <= 0f) "Off" else "${(v * 100).toInt()}%"
@@ -1481,7 +1481,7 @@ private fun FontChoices() {
     ) { uri ->
         if (uri != null) scope.launch {
             val got = withContext(Dispatchers.IO) { FontFile.save(ctx, uri) }
-            if (got != null) Settings.updateFont(got.first, got.second) else Menus.say("That isn't a font file Glasswave can use")
+            if (got != null) Settings.updateFont(got.first, got.second) else Menus.say("That isn't a font file GEM Music can use")
         }
     }
     fun import() = pick.launch(arrayOf("font/*", "application/x-font-ttf", "application/x-font-otf", "application/font-sfnt", "application/vnd.ms-opentype", "application/octet-stream"))
@@ -1492,7 +1492,7 @@ private fun FontChoices() {
     ) {
         Column(Modifier.weight(1f)) {
             androidx.compose.foundation.text.BasicText("Default", style = TextStyle(color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium))
-            GText("Glasswave's own clean font.", 13, Dim)
+            GText("GEM Music's own clean font.", 13, Dim)
         }
         AnimatedVisibility(own == null, enter = scaleIn(bouncy()), exit = scaleOut(smooth(120))) { Ico(Icons.Rounded.Check, Accent, 24.dp) }
     }

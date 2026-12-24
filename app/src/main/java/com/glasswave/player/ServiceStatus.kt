@@ -53,7 +53,7 @@ import org.json.JSONObject
  * it's off, so a fix can always get through.
  */
 object ServiceStatus {
-    private const val URL = "https://raw.githubusercontent.com/uronlynonny/Glasswave/main/service.json"
+    private const val URL = "https://raw.githubusercontent.com/TechieXXX/Glasswave/main/service.json"
     const val DEFAULT_MESSAGE = "Service unavailable until further notice"
 
     /** False while the service is switched off (or this version is too old): show [message] instead of the app. */
@@ -93,8 +93,8 @@ object ServiceStatus {
      */
     private val sources = listOf(
         "$URL?m=%d" to null,
-        "https://api.github.com/repos/uronlynonny/Glasswave/contents/service.json?ref=main" to "application/vnd.github.raw",
-        "https://cdn.jsdelivr.net/gh/uronlynonny/Glasswave@main/service.json?m=%d" to null,
+        "https://api.github.com/repos/TechieXXX/Glasswave/contents/service.json?ref=main" to "application/vnd.github.raw",
+        "https://cdn.jsdelivr.net/gh/TechieXXX/Glasswave@main/service.json?m=%d" to null,
     )
 
     private fun refresh(device: String) {
