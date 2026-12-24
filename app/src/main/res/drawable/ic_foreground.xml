@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launcher icon front ("Lime on black"): one bold lime wave stroke. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path
-        android:pathData="M30,60C38,38 48,38 54,54S70,70 78,48"
-        android:strokeWidth="9"
-        android:strokeColor="#FFC6F432"
-        android:strokeLineCap="round" />
+<!-- GEM Music launcher icon: cyan gem diamond with a play notch. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FF22D3EE" android:pathData="M54,22 L82,46 L54,88 L26,46 Z" />
+    <path android:fillColor="#FF7C3AED" android:pathData="M26,46 L82,46 L54,88 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M48,48 L64,57 L48,66 Z" />
 </vector>
