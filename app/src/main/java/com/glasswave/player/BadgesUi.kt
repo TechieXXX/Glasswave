@@ -203,7 +203,7 @@ fun BadgesPage(c: ScreenCtx, artist: String?) {
             }
             item(key = "note") {
                 GText(
-                    "Badges come from your own listening on Glasswave (and your other devices when you're signed in). They don't compare you with other people.",
+                    "Badges come from your own listening on GEM Music (and your other devices when you're signed in). They don't compare you with other people.",
                     12, Faint, modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp).widthIn(max = 520.dp),
                 )
             }

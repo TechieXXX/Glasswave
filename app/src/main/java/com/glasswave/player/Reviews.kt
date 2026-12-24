@@ -72,8 +72,8 @@ fun FeedbackBar(bg: Backdrop, modifier: Modifier = Modifier) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                GText("Enjoying Glasswave?", 15, Color.White, FontWeight.SemiBold, 1)
-                GText("Leave a quick review for nonny dev", 12, Faint, maxLines = 1)
+                GText("Enjoying GEM Music?", 15, Color.White, FontWeight.SemiBold, 1)
+                GText("Leave a quick review for GEM", 12, Faint, maxLines = 1)
             }
             for (i in 1..5) {
                 Box(Modifier.size(30.dp).pressable(0.8f) { stars = if (stars == i) 0 else i; if (state == 2) state = 0 }, contentAlignment = Alignment.Center) {
@@ -132,7 +132,7 @@ object Reviews {
         val starLine = if (stars > 0) "★".repeat(stars) + "☆".repeat(5 - stars) + " ($stars/5)" else "No stars"
         val body = starLine + (if (text.isNotBlank()) "\n\n" + text.trim().take(1000) else "") + "\n\n" + run {
             val version = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "?"
-            "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}, Glasswave $version"
+            "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}, GEM Music $version"
         }
         return runCatching {
             val req = Request.Builder().url("https://ntfy.sh/$TOPIC")
@@ -158,7 +158,7 @@ object Reviews {
         val body = "\"$title\" by $artist\n$kind (at $at)\n" + (from?.let { "Lyrics from: $it\n" } ?: "") +
             (if (ref.isNotEmpty()) "Ref: $ref\n" else "") + (if (fixed) "Fixed itself: other lyrics found and shown\n" else "") + "$url\n\n" + run {
             val version = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "?"
-            "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}, Android ${android.os.Build.VERSION.RELEASE}, Glasswave $version"
+            "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}, Android ${android.os.Build.VERSION.RELEASE}, GEM Music $version"
         }
         return runCatching {
             val req = Request.Builder().url("https://ntfy.sh/$TOPIC")

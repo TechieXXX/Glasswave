@@ -55,7 +55,7 @@ object Problems {
         }
         val version = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "?"
         val body = "\"$title\"" + (if (artist.isNotEmpty()) " by $artist" else "") + " wouldn't play (tried ${tries + 1} times).\n" +
-            "$why\n\n${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}, Glasswave $version\n$url"
+            "$why\n\n${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}, GEM Music $version\n$url"
         Thread {
             runCatching {
                 val req = Request.Builder().url("https://ntfy.sh/$TOPIC")

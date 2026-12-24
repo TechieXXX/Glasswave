@@ -122,7 +122,7 @@ object Jam {
     private const val ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
     private const val CODE_LEN = 9
     private lateinit var prefs: SharedPreferences
-    private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "Glasswave jam").apply { isDaemon = true } }
+    private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "GEM Music jam").apply { isDaemon = true } }
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
     private val random = SecureRandom()
 
@@ -193,7 +193,7 @@ object Jam {
 
     private fun newCode() = String(CharArray(CODE_LEN) { ALPHABET[random.nextInt(ALPHABET.length)] })
 
-    /** The code in a link or typed text ("k7q f2x-d9p", "glasswave://jam/K7QF2XD9P"), or null. */
+    /** The code in a link or typed text ("k7q f2x-d9p", "gemmusic://jam/K7QF2XD9P"), or null. */
     fun parseCode(text: String): String? {
         val t = text.trim()
         val tail = Regex("(?i)jam[/#=]([A-Za-z0-9 -]+)").find(t)?.groupValues?.get(1) ?: t
@@ -202,8 +202,8 @@ object Jam {
     }
 
     /** The link and message for inviting people. */
-    fun inviteLink(): String? = code?.let { "glasswave://jam/" + it.replace("-", "") }
-    fun inviteText(): String? = code?.let { "Join my Jam on Glasswave and listen along. Code: $it\n${inviteLink()}" }
+    fun inviteLink(): String? = code?.let { "gemmusic://jam/" + it.replace("-", "") }
+    fun inviteText(): String? = code?.let { "Join my Jam on GEM Music and listen along. Code: $it\n${inviteLink()}" }
 
     // ---------------------------------------------------------------- starting, joining, leaving
 
@@ -314,7 +314,7 @@ object Jam {
     /** Asks the time servers again (its own thread: it can take a few seconds). */
     private fun refreshClock() {
         JamClock.checkedAt = elapsed()
-        Thread({ JamClock.refresh() }, "Glasswave jam clock").apply { isDaemon = true; start() }
+        Thread({ JamClock.refresh() }, "GEM Music jam clock").apply { isDaemon = true; start() }
     }
 
     /** Back to normal: stops listening, and a member gets their own music back. */
@@ -420,7 +420,7 @@ object Jam {
             if (ok) lastLanAt = elapsed()
         }
         if (relay) {
-            android.util.Log.i("Glasswave", "Jam: \"${o.optString("ty")}\" through the relay (${if (lan.isEmpty()) "no one connected straight" else "someone isn't"})")
+            android.util.Log.i("GEM Music", "Jam: \"${o.optString("ty")}\" through the relay (${if (lan.isEmpty()) "no one connected straight" else "someone isn't"})")
             ok = post(t, k, st, essential) || ok
         }
         return ok
@@ -556,7 +556,7 @@ object Jam {
                 try { Thread.sleep(wait) } catch (e: InterruptedException) { return@Thread }
                 wait = minOf(wait * 2, 30_000L)
             }
-        }, "Glasswave jam listener").apply { isDaemon = true; start() }
+        }, "GEM Music jam listener").apply { isDaemon = true; start() }
     }
 
     private var everConnected = false
@@ -923,7 +923,7 @@ object Jam {
         val s = state
         if (s == null) {
             if (now - joinStarted > 15_000) {
-                finish(if (status == RELAY_FULL) RELAY_FULL else "Couldn't find that Jam. Check the code, and that the host's Glasswave is open.")
+                finish(if (status == RELAY_FULL) RELAY_FULL else "Couldn't find that Jam. Check the code, and that the host's GEM Music is open.")
             }
             return
         }
@@ -1363,7 +1363,7 @@ object Jam {
                     Role.MEMBER -> memberTick()
                     Role.NONE -> {}
                 }
-            }.onFailure { android.util.Log.w("Glasswave", "Jam tick failed", it) }
+            }.onFailure { android.util.Log.w("GEM Music", "Jam tick failed", it) }
             if (inJam) {
                 // The clock is checked again every 10 minutes.
                 if (elapsed() - JamClock.checkedAt > 10 * 60_000) refreshClock()

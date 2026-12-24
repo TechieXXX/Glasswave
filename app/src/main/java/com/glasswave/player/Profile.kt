@@ -112,53 +112,7 @@ object Profile {
     }
 }
 
-/* ---------------- Home: the two round buttons on the top right ---------------- */
-
-/**
- * The update button: glows and shows a dot when a new version is out (tap to download and
- * install it), shows a filling ring while downloading, and otherwise checks for one when tapped.
- */
-@Composable
-fun UpdateButton(size: Dp = 40.dp) {
-    val ctx = LocalContext.current
-    val ready = Updater.available
-    val p = Updater.progress
-    // Says the result of a check the person asked for (not on every visit to Home).
-    var asked by remember { mutableStateOf(false) }
-    LaunchedEffect(Updater.checking) {
-        if (asked && !Updater.checking) {
-            asked = false
-            val msg = if (Updater.available != null) "GEM Music ${Updater.available?.version} is ready. Tap again to install." else Updater.status
-            msg?.let { Toast.makeText(ctx, it, Toast.LENGTH_SHORT).show() }
-        }
-    }
-    val pulse = if (ready != null && p == null) {
-        val t = rememberInfiniteTransition(label = "update")
-        t.animateFloat(1f, 1.12f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "pulse").value
-    } else 1f
-    Box(
-        Modifier
-            .size(size)
-            .graphicsLayer { scaleX = pulse; scaleY = pulse }
-            .pressable(0.88f) {
-                when {
-                    p != null -> Unit
-                    ready != null -> Updater.install(ctx)
-                    else -> { asked = true; Updater.check(tell = true); Toast.makeText(ctx, "Checking for updates…", Toast.LENGTH_SHORT).show() }
-                }
-            }
-            .clip(CircleShape)
-            .background(if (ready != null) CoverTint.accent.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.09f))
-            .border(1.dp, if (ready != null) CoverTint.accent.copy(alpha = 0.8f) else Color.White.copy(alpha = 0.14f), CircleShape),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (p != null) DownloadRing(p, size * 0.55f, CoverTint.accent, 2.5.dp)
-        else Ico(Icons.Rounded.SystemUpdate, if (ready != null) CoverTint.accent else Color.White.copy(alpha = 0.85f), size * 0.5f)
-        if (ready != null && p == null) {
-            Box(Modifier.align(Alignment.TopEnd).padding(6.dp).size(9.dp).clip(CircleShape).background(CoverTint.accent))
-        }
-    }
-}
+/* ---------------- Home: profile button ---------------- */
 
 /** Your YouTube Music picture (or a plain person icon when signed out). */
 @Composable
@@ -169,7 +123,7 @@ fun ProfileButton(size: Dp = 40.dp, onClick: () -> Unit) {
             .pressable(0.88f, onClick = onClick)
             .clip(CircleShape)
             .background(Color.White.copy(alpha = 0.09f))
-            .border(1.5.dp, CoverTint.accent.copy(alpha = 0.7f), CircleShape),
+            .border(1.5.dp, GemGreen.copy(alpha = 0.8f), CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Ico(Icons.Rounded.Person, Color.White.copy(alpha = 0.8f), size * 0.55f)
@@ -256,7 +210,8 @@ private fun BoxScope.ProfileBody(c: ScreenCtx, page: Backdrop, onClose: () -> Un
         ProfileRow(Icons.Rounded.Sync, "Sync playlists now", syncNote) { if (!vm.syncing) vm.syncAll() }
         ProfileRow(Icons.Rounded.Settings, "Accounts & settings") { go { vm.openSettings("ACCOUNTS") } }
         Spacer(Modifier.height(6.dp))
-        GText("GEM Music ${Updater.currentVersion()} · ${Credits.LINE}", 12, Faint, modifier = Modifier.align(Alignment.CenterHorizontally))
+        GText("GEM Music ${Updater.currentVersion()} · By GEM", 12, Faint, modifier = Modifier.align(Alignment.CenterHorizontally))
+        GText(Credits.ORIGINAL_LINE, 8, Faint.copy(alpha = 0.55f), modifier = Modifier.align(Alignment.CenterHorizontally))
     }
 }
 
@@ -349,53 +304,7 @@ fun LyricsButton(playing: Boolean, accent: Color, onClick: () -> Unit, modifier:
  * away on its own after a few seconds (or straight away when tapped). It's shown once per version.
  */
 @Composable
-fun BoxScope.WhatsNewCard(page: Backdrop) {
-    val news = Updater.whatsNew
-    var shown by remember { mutableStateOf(false) }
-    LaunchedEffect(news) {
-        if (news == null) return@LaunchedEffect
-        kotlinx.coroutines.delay(2600) // after the opening animation
-        shown = true
-        kotlinx.coroutines.delay(9000)
-        shown = false
-        kotlinx.coroutines.delay(400)
-        Updater.dismissWhatsNew()
-    }
-    AnimatedVisibility(
-        shown && news != null,
-        modifier = Modifier.align(Alignment.TopCenter),
-        enter = slideInVertically(bouncy()) { -it } + fadeIn(smooth(200)),
-        exit = slideOutVertically(smooth(220)) { -it } + fadeOut(smooth(180)),
-    ) {
-        var last by remember { mutableStateOf(news) }
-        if (news != null) last = news
-        val n = last ?: return@AnimatedVisibility
-        Column(
-            Modifier
-                .statusBarsPadding()
-                .padding(horizontal = 12.dp, vertical = 8.dp)
-                .widthIn(max = 520.dp)
-                .fillMaxWidth()
-                .pressable(0.98f) { shown = false }
-                .liquidGlass(page, 22.dp, Color(0xD90E1110), blur = 18.dp, depth = 10.dp, bend = 10.dp, rim = CoverTint.accent)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(8.dp).clip(CircleShape).background(CoverTint.accent))
-                Spacer(Modifier.width(8.dp))
-                GText("What's new in ${n.version}", 15, weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f))
-                GText("Got it", 13, CoverTint.accent, FontWeight.SemiBold, 1)
-            }
-            Spacer(Modifier.height(6.dp))
-            n.lines.forEach { line ->
-                Row(Modifier.padding(vertical = 2.dp)) {
-                    GText("•", 13, Dim, maxLines = 1, modifier = Modifier.padding(end = 6.dp))
-                    GText(line, 13, Dim, maxLines = 2)
-                }
-            }
-        }
-    }
-}
+fun BoxScope.WhatsNewCard(page: Backdrop) = Unit
 
 /* ---------------- Player: the like button ---------------- */
 

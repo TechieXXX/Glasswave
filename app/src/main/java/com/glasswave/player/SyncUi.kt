@@ -157,7 +157,7 @@ fun DevicesPanel(hereTrack: Track?, herePlaying: Boolean) {
             } else if (Sync.devices.isEmpty()) {
                 Spacer(Modifier.height(14.dp))
                 GText(
-                    if (Sync.active) "Looking for your other devices… Open Glasswave on your phone or PC, signed in to the same YouTube Music account."
+                    if (Sync.active) "Looking for your other devices… Open GEM Music on your phone or PC, signed in to the same YouTube Music account."
                     else "Connecting…",
                     14, Dim,
                 )

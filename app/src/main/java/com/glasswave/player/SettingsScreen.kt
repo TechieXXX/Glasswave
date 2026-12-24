@@ -120,7 +120,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private enum class SettingsPage(val title: String, val subtitle: String, val icon: ImageVector, val color: Color, val motion: IconMotion) {
-    GENERAL("General", "Updates, smoothness, helping out", Icons.Rounded.Settings, Color(0xFF8E8E93), IconMotion.SPIN),
+    GENERAL("General", "GEM, battery, smoothness", Icons.Rounded.Settings, Color(0xFF8E8E93), IconMotion.SPIN),
     LOOK("Appearance", "Colours, wallpaper, layout, visualizer, fonts", Icons.Rounded.Palette, Color(0xFFAF52DE), IconMotion.WIGGLE),
     AUDIO("Playback", "Quality, Automix, autoplay, data saver", Icons.Rounded.MusicNote, Color(0xFFFF375F), IconMotion.BOUNCE),
     SOUND("Audio Lab", "Equalizer, spatial audio, speed, effects", Icons.Rounded.GraphicEq, Color(0xFFFF9F0A), IconMotion.BARS),
@@ -476,55 +476,42 @@ private fun Main(c: ScreenCtx, query: String, onQuery: (String) -> Unit, open: (
         ).joinToString(" · ").ifEmpty { "Not signed in to any service" },
     )
     // The maker's mark.
-    GText(Credits.LINE, 12, Faint, FontWeight.Medium, modifier = Modifier.padding(start = 30.dp, top = 18.dp))
+    GText("By GEM · WhatsApp ${Credits.WHATSAPP}", 12, GemGreen, FontWeight.Medium, modifier = Modifier.padding(start = 30.dp, top = 18.dp))
+    GText(Credits.ORIGINAL_LINE, 8, Faint.copy(alpha = 0.55f), modifier = Modifier.padding(start = 30.dp, top = 4.dp))
 }
 
 @Composable
 private fun General(c: ScreenCtx) {
     val ctx = LocalContext.current
-    Group("Updates") {
-        Box(Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp)) { UpdatesArt(c.ps.playing) }
-        Column(Modifier.padding(horizontal = 18.dp, vertical = 12.dp)) {
-            val r = Updater.available
-            val p = Updater.progress
-            when {
-                r != null -> {
-                    GText("GEM Music ${r.version} is out", 16, weight = FontWeight.SemiBold)
-                    if (r.notes.isNotBlank()) {
-                        Spacer(Modifier.height(4.dp))
-                        GText(r.notes.trim(), 13, Dim, maxLines = 8)
-                    }
-                    Spacer(Modifier.height(12.dp))
-                    if (p != null) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            DownloadRing(p, 26.dp, CoverTint.accent, 3.dp)
-                            Spacer(Modifier.width(12.dp))
-                            GText("Downloading… ${(p * 100).toInt()}%", 14, Dim)
-                        }
-                    } else {
-                        GlassButton("Update now", c.bg, accent = true) { Updater.install(ctx) }
-                    }
-                }
-                else -> {
-                    GText("GEM Music ${Updater.currentVersion()}", 16, weight = FontWeight.SemiBold)
-                    GText("GEM Music checks for new versions when it opens.", 13, Dim)
-                    Spacer(Modifier.height(12.dp))
-                    GlassButton(if (Updater.checking) "Checking…" else "Check for updates", c.bg) { Updater.check(tell = true) }
+    Group("GEM Music") {
+        Column(Modifier.padding(horizontal = 18.dp, vertical = 14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                androidx.compose.foundation.Image(
+                    androidx.compose.ui.res.painterResource(R.drawable.gem_logo),
+                    contentDescription = "GEM Music",
+                    modifier = Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)),
+                )
+                Spacer(Modifier.width(14.dp))
+                Column {
+                    GText("GEM Music ${Updater.currentVersion()}", 17, weight = FontWeight.Bold)
+                    GText("Author: GEM", 14, GemGreen, FontWeight.SemiBold)
+                    GText("Updates are off. This build stays as shipped.", 13, Dim)
                 }
             }
-            Updater.status?.let {
-                Spacer(Modifier.height(10.dp))
-                GText(it, 13, CoverTint.accent)
+            Spacer(Modifier.height(14.dp))
+            GlassButton("WhatsApp GEM · ${Credits.WHATSAPP}", c.bg, accent = true) {
+                runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(Credits.WHATSAPP_LINK))) }
+            }
+            Spacer(Modifier.height(8.dp))
+            GlassButton("Email GEM · ${Credits.EMAIL}", c.bg) {
+                runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_SENDTO, android.net.Uri.parse("mailto:${Credits.EMAIL}"))) }
             }
         }
     }
-    Note("Updates come straight from the GEM Music releases page on GitHub. Android asks you to confirm each install; your songs and settings stay.")
-    Group("Help make GEM Music better") {
-        Box(Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp)) { HelpArt(c.ps.playing, Settings.reportProblems, Settings.countMe) }
-        SwitchRow("Report songs that won't play", "Sends nonny dev the song, the error, your phone model and the app version so it gets fixed. Nothing about you.", Settings.reportProblems) { Settings.updateReportProblems(it) }
-        SwitchRow("Count me in usage numbers", "Tells nonny dev this copy of GEM Music is being used (a random number, nothing about you): once a day, and every few minutes while it's open or playing, so we know how many people listen.", Settings.countMe) { Settings.updateCountMe(it) }
+    Group("Battery") {
+        SwitchRow("GEM Battery Saver", "Calmer motion, lighter artwork and no background reporting. Recommended.", Settings.batterySaver) { Settings.updateBatterySaver(it) }
     }
-    Note("Nothing about you is ever included: no name, no account.")
+    Note("GEM Music makes no update checks and sends no usage reports.")
     Performance(c)
 }
 
@@ -966,21 +953,35 @@ private fun StoragePage(c: ScreenCtx) {
 private fun About(c: ScreenCtx) {
     val ctx = LocalContext.current
     Group {
-        Column(Modifier.padding(18.dp)) {
-            GText("GEM Music " + Updater.currentVersion(), 18, weight = FontWeight.Bold)
-            GText("Made by " + Credits.AUTHOR, 14, CoverTint.accent, FontWeight.SemiBold)
+        Column(Modifier.padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            androidx.compose.foundation.Image(
+                androidx.compose.ui.res.painterResource(R.drawable.gem_logo),
+                contentDescription = "GEM Music",
+                modifier = Modifier.size(120.dp).clip(RoundedCornerShape(28.dp)),
+            )
+            Spacer(Modifier.height(14.dp))
+            GText("GEM Music " + Updater.currentVersion(), 20, weight = FontWeight.Bold)
+            GText("Made by GEM", 16, GemGreen, FontWeight.Bold)
             GText(Credits.COPYRIGHT, 12, Faint)
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(10.dp))
+            GText("WhatsApp: ${Credits.WHATSAPP}", 14, Color.White, FontWeight.SemiBold)
+            GText("Email: ${Credits.EMAIL}", 14, Dim)
+            Spacer(Modifier.height(12.dp))
+            GlassButton("Chat GEM on WhatsApp", c.bg, accent = true) {
+                runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(Credits.WHATSAPP_LINK))) }
+            }
+            Spacer(Modifier.height(14.dp))
             GText(
-                "A light YouTube Music player with liquid glass. Songs stream from YouTube Music; Spotify playlists are matched to YouTube Music.",
+                "A light, glassy YouTube Music player. Songs stream from YouTube Music; Spotify playlists are matched to YouTube Music.",
                 14, Dim,
             )
             Spacer(Modifier.height(10.dp))
             GText(
-                "Ideas borrowed with thanks from ArchiveTune, BitChord, ViTune, Metrolist and Apple Music. " +
-                    "Uses NewPipe Extractor, Media3, Jetpack Compose and Coil.",
+                "Uses NewPipe Extractor, Media3, Jetpack Compose and Coil.",
                 13, Faint,
             )
+            Spacer(Modifier.height(16.dp))
+            GText(Credits.ORIGINAL_LINE + " · " + Credits.ORIGINAL_COPYRIGHT, 8, Faint.copy(alpha = 0.55f))
         }
     }
 }

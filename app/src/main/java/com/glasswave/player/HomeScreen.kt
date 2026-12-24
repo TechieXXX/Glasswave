@@ -118,12 +118,16 @@ fun HomeScreen(c: ScreenCtx) {
                 Row(Modifier.padding(start = 20.dp, end = 14.dp, top = 14.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         // The app's name, small, over a big greeting.
-                        GText("GLASSWAVE", 12, Faint, FontWeight.Bold, 1)
+                        GText("GEM MUSIC · BY GEM", 12, GemGreen, FontWeight.Bold, 1)
                         GText(hello, 34, weight = FontWeight.Bold, maxLines = 1)
                         GText(ask, 15, Dim, maxLines = 1)
                     }
-                    // Top right: updates, Settings (it has no tab of its own), then your YouTube Music picture.
-                    UpdateButton()
+                    // Top right: Settings (it has no tab of its own), then your YouTube Music picture.
+                    androidx.compose.foundation.Image(
+                        androidx.compose.ui.res.painterResource(R.drawable.gem_logo),
+                        contentDescription = "GEM Music",
+                        modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)),
+                    )
                     Spacer(Modifier.width(8.dp))
                     GlassCircle(40.dp, c.bg, onClick = { vm.selectTab(Tab.SETTINGS) }) {
                         Ico(Icons.Rounded.SettingsIcon, Color.White, 22.dp)
@@ -132,38 +136,6 @@ fun HomeScreen(c: ScreenCtx) {
                     ProfileButton { vm.profileOpen = true }
                 }
             }
-            // A new version is ready: say so under the header too, with the download progress.
-            Updater.available?.let { r ->
-                item(key = "update") {
-                    val ctx = androidx.compose.ui.platform.LocalContext.current
-                    val p = Updater.progress
-                    // The whole area (both lines and the space around them) installs: no fiddly target,
-                    // and tapping again while it downloads just waits for it.
-                    Column(
-                        Modifier.fillMaxWidth().pressable(0.99f) { Updater.install(ctx) }
-                            .padding(start = 20.dp, end = 16.dp, top = 4.dp, bottom = 8.dp),
-                    ) {
-                        GText(
-                            when {
-                                p != null && Updater.installWhenReady -> "Downloading Glasswave ${r.version}… ${(p * 100).toInt()}% · installs when done"
-                                p != null -> "Downloading Glasswave ${r.version}… ${(p * 100).toInt()}% · tap to install when done"
-                                Updater.ready != null -> "Glasswave ${r.version} is downloaded · tap to install"
-                                else -> "Glasswave ${r.version} is out · tap to get it"
-                            },
-                            13, CoverTint.accent, FontWeight.SemiBold, 1,
-                        )
-                        // A peek at what's in it: the first two lines of its notes.
-                        val peek = Updater.highlights(r.notes, 2)
-                        if (peek.isNotEmpty()) {
-                            Spacer(Modifier.height(2.dp))
-                            GText(peek.joinToString(" · "), 12, Dim, maxLines = 2)
-                        }
-                        Updater.status?.let { Spacer(Modifier.height(2.dp)); GText(it, 12, Color(0xFFFFB4A8), maxLines = 2) }
-                    }
-                }
-            }
-
-
             // A few mood chips
             if (vm.homeChips.isNotEmpty()) {
                 item(key = "chips") {
@@ -173,6 +145,7 @@ fun HomeScreen(c: ScreenCtx) {
                 }
             }
 
+            item(key = "gemQuick") { GemQuickBar(c) }
             when (val h = vm.home) {
                 is Load.Loading -> item(key = "loading") { HomeSkeleton() }
                 is Load.Failed -> item(key = "error") { ErrorBox(h.message, c.bg, { c.ps.playList(Downloads.tracks.toList().shuffled(), 0) }) { vm.loadHome() } }

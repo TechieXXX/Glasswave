@@ -23,11 +23,6 @@ class MainActivity : ComponentActivity() {
     private val askNotifications =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
-    // Opening the app: ask nonny dev's service switch again (see ServiceStatus).
-    override fun onStart() {
-        super.onStart()
-        ServiceStatus.recheck("android")
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -72,7 +67,7 @@ class MainActivity : ComponentActivity() {
         if (i != null && PlayRequest.isOne(i) && ::ps.isInitialized) PlayRequest.handle(applicationContext, i, ps)
         // A Jam invite (glasswave://jam/CODE): the Jam panel opens with the code in, ready to join.
         val link = i?.data
-        if (i?.action == Intent.ACTION_VIEW && link?.scheme == "glasswave" && link.host == "jam") {
+        if (i?.action == Intent.ACTION_VIEW && (link?.scheme == "gemmusic" || link?.scheme == "glasswave") && link.host == "jam") {
             Jam.parseCode(link.toString())?.let { c ->
                 if (!Jam.inJam) Jam.joinCode = c.chunked(3).joinToString("-")
                 Jam.panelOpen = true
@@ -100,7 +95,7 @@ class MainActivity : ComponentActivity() {
                 if (pick != null) window.attributes = window.attributes.also { it.preferredDisplayModeId = pick.modeId }
             }
         } catch (e: Exception) {
-            android.util.Log.w("Glasswave", "Couldn't set the refresh rate", e)
+            android.util.Log.w("GEM Music", "Couldn't set the refresh rate", e)
         }
         val pm = getSystemService(android.os.PowerManager::class.java)
         if (pm?.isSustainedPerformanceModeSupported == true) window.setSustainedPerformanceMode(Settings.highPerformance)

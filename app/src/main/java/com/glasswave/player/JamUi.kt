@@ -188,7 +188,7 @@ private fun StartOrJoin(backdrop: Backdrop) {
         GlassButton("Scan QR code", backdrop, Modifier.fillMaxWidth(), icon = Icons.Rounded.QrCodeScanner) {
             JamPlatform.scanQr { t ->
                 val c = Jam.parseCode(t)
-                if (c == null) Menus.say("That QR code isn't a Glasswave Jam") else Jam.join(c)
+                if (c == null) Menus.say("That QR code isn't a GEM Music Jam") else Jam.join(c)
             }
         }
     }
@@ -383,7 +383,7 @@ private fun InJam(ps: PlayerState, backdrop: Backdrop) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 JamQr(link, 168.dp)
                 Spacer(Modifier.height(6.dp))
-                GText("Scan in Glasswave: Jam, then Scan QR code", 12, Faint, maxLines = 1)
+                GText("Scan in GEM Music: Jam, then Scan QR code", 12, Faint, maxLines = 1)
             }
         }
         Spacer(Modifier.height(12.dp))
@@ -406,7 +406,7 @@ private fun InJam(ps: PlayerState, backdrop: Backdrop) {
         ) {
             Column(Modifier.weight(1f)) {
                 GText("Show to people nearby", 15, Color.White, FontWeight.SemiBold, 1)
-                GText("Anyone near you with Glasswave can see your name and song, and join.", 12, Dim)
+                GText("Anyone near you with GEM Music can see your name and song, and join.", 12, Dim)
             }
             Spacer(Modifier.width(10.dp))
             Toggle(Jam.nearbyOn) { Jam.updateNearby(it) }

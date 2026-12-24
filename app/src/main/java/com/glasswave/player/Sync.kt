@@ -98,7 +98,7 @@ object Sync {
     /** Jam's settings: the relay's daily messages are shared with it (see [budget]). */
     private lateinit var jamPrefs: SharedPreferences
     private lateinit var filesDir: File
-    private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "Glasswave sync").apply { isDaemon = true } }
+    private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "GEM Music sync").apply { isDaemon = true } }
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
     private val random = SecureRandom()
 
@@ -144,7 +144,7 @@ object Sync {
             if (!on || listener?.isAlive == true) return@execute
             val id = runCatching { accountId() }.getOrNull() ?: return@execute
             setAccount(id)
-            listener = Thread({ listen() }, "Glasswave sync listener").apply { isDaemon = true; start() }
+            listener = Thread({ listen() }, "GEM Music sync listener").apply { isDaemon = true; start() }
         }
     }
 

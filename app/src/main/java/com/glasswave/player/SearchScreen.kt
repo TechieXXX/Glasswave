@@ -780,7 +780,7 @@ private fun NoMixesYet() {
         Spacer(Modifier.height(12.dp))
         GText("Your mixes show up here", 19, weight = FontWeight.Bold)
         Spacer(Modifier.height(4.dp))
-        GText("Play some songs and Glasswave makes mixes from what you listen to: a Daily Mix, one for each artist you love, and new finds.", 14, Dim)
+        GText("Play some songs and GEM Music makes mixes from what you listen to: a Daily Mix, one for each artist you love, and new finds.", 14, Dim)
     }
 }
 

@@ -83,8 +83,8 @@ private class WelcomePage(val title: String, val body: String, val points: List<
 
 private val pages = listOf(
     WelcomePage(
-        "Welcome to Glasswave",
-        "A free music player made of liquid glass. No ads, no account needed.",
+        "Welcome to GEM Music",
+        "By GEM. A free glass music player. No ads, no account needed.",
         emptyList(),
     ),
     WelcomePage(
@@ -98,7 +98,7 @@ private val pages = listOf(
     ),
     WelcomePage(
         "Make it sound yours",
-        "Glasswave's own sound tools work on every phone.",
+        "GEM Music sound tools work on every phone.",
         listOf(
             "Draw your own equalizer curve",
             "Spatial audio, speed presets and reverb",

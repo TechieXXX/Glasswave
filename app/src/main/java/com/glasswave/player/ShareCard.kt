@@ -167,7 +167,7 @@ private fun CardFace(t: Track, art: String?, color: Color) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             WaveDot(Modifier.size(22.dp))
             Spacer(Modifier.width(8.dp))
-            GText("Glasswave", 13, Color.White.copy(alpha = 0.85f), FontWeight.SemiBold, 1)
+            GText("GEM Music", 13, Color.White.copy(alpha = 0.85f), FontWeight.SemiBold, 1)
         }
     }
 }

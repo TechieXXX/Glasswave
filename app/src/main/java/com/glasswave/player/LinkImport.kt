@@ -69,7 +69,7 @@ object LinkImport {
             isDeezer(h) -> deezer(url)
             isAudiomack(h) -> audiomack(url)
             else -> throw ImportProblem(
-                "That link isn't one Glasswave can read. Paste a playlist or album link from $servicesText.",
+                "That link isn't one GEM Music can read. Paste a playlist or album link from $servicesText.",
             )
         }
         return if (got.note == null && got.tracks.size >= MAX) got.copy(note = "Imported the first $MAX songs of ${got.name}. That's as many as one import brings in.") else got

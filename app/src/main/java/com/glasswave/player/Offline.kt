@@ -83,7 +83,7 @@ fun OfflineBox(backdrop: Backdrop, onPlaySaved: (() -> Unit)?, onRetry: () -> Un
         GText("You're offline", 22, Color.White, FontWeight.Bold, 1)
         Spacer(Modifier.height(6.dp))
         GText(
-            "Glasswave keeps looking and loads this the moment you're back. Downloaded songs, and the ones it saved ahead, still play.",
+            "GEM Music keeps looking and loads this the moment you're back. Downloaded songs, and the ones it saved ahead, still play.",
             14, Dim, modifier = Modifier.widthIn(max = 340.dp), align = TextAlign.Center,
         )
         Spacer(Modifier.height(18.dp))

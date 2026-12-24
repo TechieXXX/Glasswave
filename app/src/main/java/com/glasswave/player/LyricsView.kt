@@ -250,7 +250,7 @@ internal fun ReportLyrics(ps: PlayerState, state: Load<Lyrics?>, modifier: Modif
                                 Menus.say(
                                     when {
                                         fixed -> "Fixed: showing other lyrics"
-                                        ok -> "No other lyrics found yet. nonny dev will look at this song"
+                                        ok -> "No other lyrics found yet. GEM will look at this song"
                                         else -> "Couldn't send. Check your internet and try again."
                                     },
                                 )

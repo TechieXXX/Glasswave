@@ -72,7 +72,7 @@ object SpotifyApi {
             }
             val code = uri.getQueryParameter("code")
             val ok = code != null && uri.getQueryParameter("state") == state
-            val msg = if (ok) "Signed in to Spotify. Going back to Glasswave..." else "Spotify sign-in didn't finish. Go back to Glasswave and try again."
+            val msg = if (ok) "Signed in to Spotify. Going back to GEM Music..." else "Spotify sign-in didn't finish. Go back to GEM Music and try again."
             val html = "<html><head><meta name=viewport content='width=device-width'>" +
                 "<meta http-equiv=refresh content='0;url=glasswave://spotify-done'></head>" +
                 "<body style='font-family:sans-serif;background:#070a10;color:#fff;padding:32px'>" +
@@ -249,7 +249,7 @@ object SpotifyApi {
             } catch (e: SignInExpired) {
                 throw e
             } catch (e: Exception) {
-                android.util.Log.w("Glasswave", "Skipped Spotify playlist $name", e)
+                android.util.Log.w("GEM Music", "Skipped Spotify playlist $name", e)
             }
             if (tracks.isNotEmpty()) {
                 out += PlaylistInfo("sp_$id", name, Source.SPOTIFY, image(p, small = false), tracks.size) to tracks

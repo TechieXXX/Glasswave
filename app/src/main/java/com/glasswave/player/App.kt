@@ -71,12 +71,6 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun App(vm: MainViewModel, ps: PlayerState, openInBrowser: (String) -> Unit, openEqualizer: () -> Unit) {
-    // Service switched off by nonny dev: only the notice (see ServiceStatus).
-    if (!ServiceStatus.available) {
-        val ctx = androidx.compose.ui.platform.LocalContext.current
-        ServiceOff("android") { Updater.install(ctx) }
-        return
-    }
     var full by remember { mutableStateOf(false) }
     // Back from the player: Home catches up with what you've been playing.
     LaunchedEffect(full) { if (!full && vm.tab == Tab.HOME && vm.stack.isEmpty()) vm.refreshHomeIfStale() }
@@ -107,25 +101,12 @@ fun App(vm: MainViewModel, ps: PlayerState, openInBrowser: (String) -> Unit, ope
         }
     }
 
-    // Live users (see Active.live): in use while Glasswave is on screen or playing.
-    val lifecycle = @Suppress("DEPRECATION") androidx.compose.ui.platform.LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(Unit) {
-        while (true) {
-            val onScreen = lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
-            Active.live(onScreen || ps.playing, ps.playing)
-            delay(20_000L)
-        }
-    }
 
-    // Look for a new version when the app opens (at most every three hours), and after an update
-    // say once what's new.
+    val lifecycle = @Suppress("DEPRECATION") androidx.compose.ui.platform.LocalLifecycleOwner.current.lifecycle
+    // GEM Music: no update checks and no usage reporting. Sync reconnects occasionally.
     LaunchedEffect(Unit) {
-        Updater.checkIfDue()
-        Updater.checkWhatsNew()
-        // Counted as "in use today" (once a day; see Active).
         while (true) {
-            Active.checkIn()
-            Sync.start() // reconnects if it dropped
+            Sync.start()
             delay(20 * 60_000L)
         }
     }
@@ -156,7 +137,7 @@ fun App(vm: MainViewModel, ps: PlayerState, openInBrowser: (String) -> Unit, ope
     LaunchedEffect(ps.playing) {
         while (ps.playing) {
             ps.tick()
-            delay(400)
+            delay(if (Settings.batterySaver) 700 else 400)
         }
     }
 
@@ -281,7 +262,7 @@ fun App(vm: MainViewModel, ps: PlayerState, openInBrowser: (String) -> Unit, ope
         }
 
         // "What's new" after an update: a small card at the top, once.
-        WhatsNewCard(page)
+        // No update cards in GEM Music.
 
         // Opening intro, once per launch (not again on rotation).
         var intro by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(true) }

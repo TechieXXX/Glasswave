@@ -18,7 +18,7 @@ data class Track(
     val thumb: String?,
 )
 
-enum class Source(val label: String) { YT("YouTube Music"), SPOTIFY("Spotify"), LOCAL("Glasswave") }
+enum class Source(val label: String) { YT("YouTube Music"), SPOTIFY("Spotify"), LOCAL("GEM Music") }
 
 /** A playlist's summary. Its songs are stored separately and only loaded when you open it. */
 data class PlaylistInfo(

@@ -134,7 +134,7 @@ private class LocalFirstDataSource(private val online: DataSource, private val f
     }
 
     private fun phoneSource(): DataSource = phone ?: run {
-        val app = PhoneMusic.app ?: throw IOException("Glasswave isn't ready to open songs on this phone yet")
+        val app = PhoneMusic.app ?: throw IOException("GEM Music isn't ready to open songs on this phone yet")
         androidx.media3.datasource.ContentDataSource(app).also { s ->
             listeners.forEach { s.addTransferListener(it) }
             phone = s
@@ -262,13 +262,6 @@ class PlaybackService : MediaSessionService() {
     private var cacheFactory: CacheDataSource.Factory? = null
     private val main = Handler(Looper.getMainLooper())
 
-    /** Service switched off (see ServiceStatus): nothing plays, from the notification or headphones either. */
-    private val serviceGuard = object : Runnable {
-        override fun run() {
-            session?.player?.let { p -> if (!ServiceStatus.available && p.playWhenReady) p.pause() }
-            main.postDelayed(this, 2_000)
-        }
-    }
     private val settingsListener: () -> Unit = { session?.player?.let { applySettings(it); maybeAutoplay(it); applyLevel(it); listenAhead(it); requalify(it) } }
 
     /* ---- The like button in the notification and on the lock screen ---- */
@@ -501,8 +494,6 @@ class PlaybackService : MediaSessionService() {
         applyTempo(player)
         // The speaker or headset picked in the player (see PhoneOutput); the mixing player follows too.
         PhoneOutput.init(this)
-        ServiceStatus.init(this, "android")
-        main.post(serviceGuard)
         outputListener = { d -> player.setPreferredAudioDevice(d); mixer?.setPreferredAudioDevice(d) }
         PhoneOutput.listeners += outputListener
         player.setPreferredAudioDevice(PhoneOutput.preferred())
@@ -688,7 +679,7 @@ class PlaybackService : MediaSessionService() {
                 val videoId = YtRepo.videoIdFor(id) ?: return@execute
                 val real = YtMusicApi.trackInfo(videoId) ?: return@execute
                 if (YtRepo.sameSong(title, real.title)) return@execute
-                android.util.Log.w("Glasswave", "\"$title\" was playing \"${real.title}\"; finding the right song")
+                android.util.Log.w("GEM Music", "\"$title\" was playing \"${real.title}\"; finding the right song")
                 val right = YtRepo.findSong(title, artist, real.seconds) ?: return@execute
                 val rightId = android.net.Uri.parse(right.url).getQueryParameter("v")
                 if (rightId == null || rightId == videoId) return@execute
@@ -704,7 +695,7 @@ class PlaybackService : MediaSessionService() {
                     p.replaceMediaItem(idx, fixed)
                 }
             } catch (e: Exception) {
-                android.util.Log.w("Glasswave", "Couldn't check the playing song", e)
+                android.util.Log.w("GEM Music", "Couldn't check the playing song", e)
                 verified.remove(id) // try again next time it plays
             }
         }
@@ -926,7 +917,7 @@ class PlaybackService : MediaSessionService() {
         val at = p.currentPosition
         worker.execute {
             val found = runCatching { Sources.soundCloud(title, artist, seconds) }
-                .onFailure { android.util.Log.w("Glasswave", "SoundCloud lookup failed", it) }.getOrNull()
+                .onFailure { android.util.Log.w("GEM Music", "SoundCloud lookup failed", it) }.getOrNull()
             main.post {
                 val idx = (0 until p.mediaItemCount).firstOrNull { p.getMediaItemAt(it).mediaId == item.mediaId }
                 if (found == null || idx == null) {
@@ -974,7 +965,7 @@ class PlaybackService : MediaSessionService() {
                 // In a Jam, with everyone's taste blended in (see Jam.blendTastes).
                 Jam.blendTastes(NotInterested.thin(Autoplay.similar(id)))
             } catch (e: Exception) {
-                android.util.Log.w("Glasswave", "Autoplay lookup failed", e)
+                android.util.Log.w("GEM Music", "Autoplay lookup failed", e)
                 main.post { if (autoplayFor == current) autoplayFor = null }
                 return@execute
             }
@@ -1388,7 +1379,6 @@ class PlaybackService : MediaSessionService() {
     }
 
     override fun onDestroy() {
-        main.removeCallbacks(serviceGuard)
         main.removeCallbacks(saveNow)
         main.removeCallbacks(saveTick)
         session?.player?.let { LastPlayed.save(it); logPlay(it) }

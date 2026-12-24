@@ -199,7 +199,7 @@ fun PhoneMusicPage(c: ScreenCtx) {
                         Spacer(Modifier.height(8.dp))
                         GText(
                             "Songs you've copied to your phone, bought or recorded can play right here, even without internet. " +
-                                "To find them, Glasswave needs your OK to see the music and audio files on this phone. It only reads them, and nothing leaves your phone.",
+                                "To find them, GEM Music needs your OK to see the music and audio files on this phone. It only reads them, and nothing leaves your phone.",
                             15, Dim,
                         )
                         if (asked) {

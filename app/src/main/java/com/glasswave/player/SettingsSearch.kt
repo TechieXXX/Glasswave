@@ -49,8 +49,8 @@ internal object SettingsIndex {
         SettingEntry("Remember what was playing", "AUDIO", "Playback", "resume continue last song"),
         SettingEntry("Skip silence", "AUDIO", "Playback", "silence quiet gaps"),
         SettingEntry("Volume leveling", "SOUND", "Volume leveling", "loudness normalize normalise even out volume replaygain"),
-        SettingEntry("Report songs that won't play", "GENERAL", "Help make Glasswave better", "problems errors report"),
-        SettingEntry("Count me in usage numbers", "GENERAL", "Help make Glasswave better", "stats usage anonymous count"),
+        SettingEntry("Report songs that won't play", "GENERAL", "Help make GEM Music better", "problems errors report"),
+        SettingEntry("Count me in usage numbers", "GENERAL", "Help make GEM Music better", "stats usage anonymous count"),
         SettingEntry("Shuffle & repeat beside controls", "AUDIO", "Playback", "shuffle repeat buttons player"),
         // Sound & effects
         SettingEntry("Equalizer", "SOUND", "Equalizer", "eq equaliser bass treble graph curve bands presets audio lab"),
@@ -90,7 +90,7 @@ internal object SettingsIndex {
         SettingEntry("Re-match Spotify songs", "STORAGE", "Privacy", "spotify match songs wrong"),
         // About
         SettingEntry("Updates", "GENERAL", "Updates", "update version new check"),
-        SettingEntry("About Glasswave", "ABOUT", null, "version credits licence nonny dev"),
+        SettingEntry("About GEM Music", "ABOUT", null, "version credits licence GEM author whatsapp email"),
     )
 
     /** Settings matching every word of [query], best matches first. */

@@ -87,7 +87,7 @@ val CleanSheen: Brush get() = Brush.linearGradient(listOf(Accent.copy(alpha = if
  */
 fun floatTint(normal: Color): Color = if (Settings.cleanLook && !Settings.darkFrost) lerp(Color.Black, Accent, 0.18f).copy(alpha = 0.30f) else normal
 /** Frosted glass: the single hairline edge. */
-val CleanEdge: Color get() = Color.White.copy(alpha = if (Settings.darkFrost) 0.09f else 0.17f)
+val CleanEdge: Color get() = Color.White.copy(alpha = if (Settings.darkFrost) 0.14f else 0.22f)
 
 /* ---------------- Motion ---------------- */
 
@@ -111,7 +111,7 @@ fun rememberDrift(periodMs: Int): androidx.compose.runtime.State<Float> {
     val v = remember { androidx.compose.runtime.mutableFloatStateOf(0.8f) }
     LaunchedEffect(periodMs, Settings.highPerformance, Settings.animations) {
         if (!Settings.animations) return@LaunchedEffect
-        val step = if (Settings.highPerformance) 0L else 50_000_000L
+        val step = if (Settings.highPerformance && !Settings.batterySaver) 0L else if (Settings.batterySaver) 100_000_000L else 50_000_000L
         var last = 0L
         var t = v.floatValue.toDouble()
         while (true) {
@@ -140,7 +140,7 @@ fun isWide(): Boolean = androidx.compose.ui.platform.LocalConfiguration.current.
  * or the colour you picked in Settings > Look.
  */
 object CoverTint {
-    private var fromCover by mutableStateOf(Color(0xFFC6F432))
+    private var fromCover by mutableStateOf(Color(0xFF22E06C))
     var accent: Color
         get() = Settings.accentColor?.let { Color(it) } ?: fromCover
         internal set(v) { fromCover = v }
@@ -168,7 +168,7 @@ fun readable(c: Color): Color {
 data class CoverColors(val a: Color, val b: Color, val c: Color, val base: Color)
 
 /** The app's own lime-and-black look, used until a song is playing (then the cover's colours take over). */
-val Lime = Color(0xFFC6F432)
+val Lime = Color(0xFF22E06C)
 val DefaultColors = CoverColors(Color(0xFF9FD12A), Color(0xFF24400C), Lime, Color(0xFF0A0B08))
 
 /** The whole app in one colour you picked (Settings > Look) instead of the cover's. Lime gives Glasswave's own look. */

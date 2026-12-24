@@ -11,8 +11,6 @@ class GlassApp : Application(), ImageLoaderFactory {
     override fun onCreate() {
         super.onCreate()
         Settings.init(this)
-        // nonny dev's service switch (see ServiceStatus).
-        ServiceStatus.init(this, "android")
         PhoneOutput.init(this)
         PlayingFrom.init(this)
         LastPlayed.init(this)
@@ -42,7 +40,6 @@ class GlassApp : Application(), ImageLoaderFactory {
         Jam.init(this)
         JamPlatform.init(this)
         Updater.init(this)
-        Active.init(this)
         Profile.init(this)
         Profile.refresh()
         YtRepo.initMatches(this)
@@ -63,11 +60,11 @@ class GlassApp : Application(), ImageLoaderFactory {
     override fun newImageLoader(): ImageLoader =
         ImageLoader.Builder(this)
             // High performance mode keeps twice as many covers in memory, so scrolling back never reloads them.
-            .memoryCache { MemoryCache.Builder(this).maxSizePercent(if (Settings.highPerformanceRaw(this)) 0.20 else 0.12).build() }
-            .diskCache { DiskCache.Builder().directory(cacheDir.resolve("art")).maxSizeBytes(128L * 1024 * 1024).build() }
+            .memoryCache { MemoryCache.Builder(this).maxSizePercent(if (Settings.highPerformanceRaw(this)) 0.16 else 0.08).build() }
+            .diskCache { DiskCache.Builder().directory(cacheDir.resolve("art")).maxSizeBytes(64L * 1024 * 1024).build() }
             .okHttpClient(YtRepo.http)
             .respectCacheHeaders(false)
-            .crossfade(true)
+            .crossfade(120)
             // GIF wallpapers move.
             .components {
                 if (android.os.Build.VERSION.SDK_INT >= 28) add(coil.decode.ImageDecoderDecoder.Factory()) else add(coil.decode.GifDecoder.Factory())

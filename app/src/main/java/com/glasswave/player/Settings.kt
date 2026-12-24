@@ -93,11 +93,11 @@ object Settings {
     var skipSilence by mutableStateOf(false); private set
     var volumeLeveling by mutableStateOf(true); private set
     /** Tell nonny dev when a song won't play (song, error, phone model, app version). On by default. */
-    var reportProblems by mutableStateOf(true); private set
+    var reportProblems by mutableStateOf(false); private set
     /** Phone and PC on the same YouTube Music account share listening stats and can control each other. On by default. */
     var syncDevices by mutableStateOf(true); private set
     /** Count this phone in the daily active-user numbers (a random id, nothing else). On by default. */
-    var countMe by mutableStateOf(true); private set
+    var countMe by mutableStateOf(false); private set
     /** Automix: the end of one song plays under the start of the next, like a DJ blending them. Off by default. */
     var automix by mutableStateOf(false); private set
     /** How long two songs overlap when mixing, in seconds. */
@@ -123,10 +123,12 @@ object Settings {
     var downloadWifi by mutableStateOf(Quality.HIGH); private set
     var downloadData by mutableStateOf(Quality.NORMAL); private set
     /** Gently animates the still cover in the full player while a song plays. */
-    var livingCover by mutableStateOf(true); private set
+    var livingCover by mutableStateOf(false); private set
     var frameRate by mutableStateOf(FrameRate.OFF); private set
     /** Smoother everything at the cost of battery: every-frame motion, more preloading, sustained CPU. */
     var highPerformance by mutableStateOf(false); private set
+    /** GEM Battery Saver: calmer motion and lighter artwork work. On by default. */
+    var batterySaver by mutableStateOf(true); private set
 
     /** Your own highlight colour (ARGB), or null to take it from each song's cover. */
     var accentColor by mutableStateOf<Int?>(null); private set
@@ -167,9 +169,9 @@ object Settings {
         Net.init(context)
         skipSilence = prefs.getBoolean("skip_silence", false)
         volumeLeveling = prefs.getBoolean("volume_leveling", true)
-        reportProblems = prefs.getBoolean("report_problems", true)
+        reportProblems = prefs.getBoolean("report_problems", false)
         syncDevices = prefs.getBoolean("sync_devices", true)
-        countMe = prefs.getBoolean("count_me", true)
+        countMe = prefs.getBoolean("count_me", false)
         automix = prefs.getBoolean("automix", false)
         animations = prefs.getBoolean("animations", true)
         glass = prefs.getBoolean("glass", true)
@@ -185,9 +187,10 @@ object Settings {
         rememberPlaying = prefs.getBoolean("remember_playing", true)
         downloadWifi = enumPref("dl_wifi", Quality.HIGH)
         downloadData = enumPref("dl_data", Quality.NORMAL)
-        livingCover = prefs.getBoolean("living_cover", true)
+        livingCover = prefs.getBoolean("living_cover", false)
         frameRate = enumPref("frame_rate", FrameRate.OFF)
         highPerformance = prefs.getBoolean("high_perf", false)
+        batterySaver = prefs.getBoolean("battery_saver", true)
         accentColor = if (prefs.contains("accent")) prefs.getInt("accent", 0) else null
         visualizer = enumPref("visualizer", VisualizerStyle.BARS)
         visualizerSize = enumPref("visualizer_size", VisualizerSize.MEDIUM)
@@ -240,6 +243,11 @@ object Settings {
 
     fun updateFrameRate(f: FrameRate) { frameRate = f; prefs.edit { putString("frame_rate", f.name) } }
     fun updateHighPerformance(on: Boolean) { highPerformance = on; prefs.edit { putBoolean("high_perf", on) } }
+    fun updateBatterySaver(on: Boolean) {
+        batterySaver = on
+        prefs.edit { putBoolean("battery_saver", on) }
+        if (on) { updateHighPerformance(false) }
+    }
 
     /** Raw value for the image cache, read before Settings is shown. */
     fun highPerformanceRaw(context: Context): Boolean =
