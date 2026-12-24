@@ -12,8 +12,6 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Voice search: singing or saying lyrics. Only used while the voice search screen is open. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <!-- In-app updates: hand a downloaded APK to Android's installer. -->
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- "On this phone": play music files already on the phone. Only asked for on that page. -->
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission
@@ -57,13 +55,15 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="glasswave" android:host="spotify-done" />
+                <data android:scheme="gemmusic" android:host="spotify-done" />
             </intent-filter>
-            <!-- Jam invites: glasswave://jam/CODE -->
+            <!-- Jam invites: gemmusic://jam/CODE (legacy scheme kept for old invites) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="glasswave" android:host="jam" />
+                <data android:scheme="gemmusic" android:host="jam" />
             </intent-filter>
             <!-- "Play this song" from other apps (Cue's timed songs, Google Assistant). -->
             <intent-filter>
