@@ -123,11 +123,7 @@ fun HomeScreen(c: ScreenCtx) {
                         GText(ask, 15, Dim, maxLines = 1)
                     }
                     // Top right: Settings (it has no tab of its own), then your YouTube Music picture.
-                    androidx.compose.foundation.Image(
-                        androidx.compose.ui.res.painterResource(R.drawable.gem_logo),
-                        contentDescription = "GEM Music",
-                        modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)),
-                    )
+                    GemLogo(40.dp, 12.dp)
                     Spacer(Modifier.width(8.dp))
                     GlassCircle(40.dp, c.bg, onClick = { vm.selectTab(Tab.SETTINGS) }) {
                         Ico(Icons.Rounded.SettingsIcon, Color.White, 22.dp)

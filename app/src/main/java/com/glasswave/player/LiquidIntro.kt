@@ -3,7 +3,6 @@ package com.glasswave.player
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -26,8 +24,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -46,8 +42,11 @@ internal fun Intro(onDone: () -> Unit) {
         if (leaving) return
         leaving = true
         scope.launch {
-            alpha.animateTo(0f, tween(if (Settings.animations) 220 else 1))
-            done()
+            try {
+                alpha.animateTo(0f, tween(if (Settings.animations) 220 else 1))
+            } finally {
+                done()
+            }
         }
     }
     LaunchedEffect(Unit) {
@@ -64,12 +63,7 @@ internal fun Intro(onDone: () -> Unit) {
             Modifier.graphicsLayer { this.alpha = alpha.value },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Image(
-                painterResource(R.drawable.gem_logo),
-                contentDescription = "GEM Music",
-                modifier = Modifier.size(240.dp),
-                contentScale = ContentScale.Fit,
-            )
+            GemLogo(240.dp, 48.dp)
             Spacer(Modifier.height(10.dp))
             BasicText("by GEM", style = TextStyle(color = Color(0xFF22E06C), fontSize = 14.sp, fontWeight = FontWeight.SemiBold))
         }

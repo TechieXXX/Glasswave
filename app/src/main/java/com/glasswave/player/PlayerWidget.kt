@@ -94,7 +94,7 @@ object Widget {
         val v = RemoteViews(c.packageName, R.layout.widget_player)
         v.setTextViewText(R.id.w_title, title ?: c.getString(R.string.widget_idle_title))
         v.setTextViewText(R.id.w_artist, artist ?: c.getString(R.string.widget_idle_artist))
-        cover?.let { v.setImageViewBitmap(R.id.w_cover, it) } ?: v.setImageViewResource(R.id.w_cover, R.drawable.ic_foreground)
+        cover?.let { v.setImageViewBitmap(R.id.w_cover, it) } ?: v.setImageViewResource(R.id.w_cover, R.drawable.gem_logo)
         v.setImageViewResource(R.id.w_play_icon, if (playing && live) R.drawable.ic_w_pause else R.drawable.ic_w_play)
         v.setInt(R.id.w_play_bg, "setColorFilter", CoverTint.accent.toArgb())
 

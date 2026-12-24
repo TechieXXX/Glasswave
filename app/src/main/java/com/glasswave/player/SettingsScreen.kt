@@ -486,11 +486,7 @@ private fun General(c: ScreenCtx) {
     Group("GEM Music") {
         Column(Modifier.padding(horizontal = 18.dp, vertical = 14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                androidx.compose.foundation.Image(
-                    androidx.compose.ui.res.painterResource(R.drawable.gem_logo),
-                    contentDescription = "GEM Music",
-                    modifier = Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)),
-                )
+                GemLogo(56.dp, 16.dp)
                 Spacer(Modifier.width(14.dp))
                 Column {
                     GText("GEM Music ${Updater.currentVersion()}", 17, weight = FontWeight.Bold)
@@ -954,11 +950,7 @@ private fun About(c: ScreenCtx) {
     val ctx = LocalContext.current
     Group {
         Column(Modifier.padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            androidx.compose.foundation.Image(
-                androidx.compose.ui.res.painterResource(R.drawable.gem_logo),
-                contentDescription = "GEM Music",
-                modifier = Modifier.size(120.dp).clip(RoundedCornerShape(28.dp)),
-            )
+            GemLogo(120.dp, 28.dp)
             Spacer(Modifier.height(14.dp))
             GText("GEM Music " + Updater.currentVersion(), 20, weight = FontWeight.Bold)
             GText("Made by GEM", 16, GemGreen, FontWeight.Bold)

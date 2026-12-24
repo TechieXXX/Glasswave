@@ -28,17 +28,16 @@ object Updater {
     private var app: Context? = null
 
     fun init(context: Context) {
+        // Nothing else: no checks, no downloads, no file work on the launch path.
         app = context.applicationContext
-        // Clean any installer files an older build may have downloaded.
-        runCatching { File(context.cacheDir, "updates").deleteRecursively() }
     }
 
     fun highlights(notes: String, max: Int = 5): List<String> = emptyList()
     fun checkWhatsNew() = Unit
     fun dismissWhatsNew() { whatsNew = null }
     fun currentVersion(): String =
-        runCatching { app?.packageManager?.getPackageInfo(app!!.packageName, 0)?.versionName ?: "1.0.0-gem" }
-            .getOrDefault("1.0.0-gem")
+        runCatching { app?.packageManager?.getPackageInfo(app!!.packageName, 0)?.versionName ?: "1.0.1-gem" }
+            .getOrDefault("1.0.1-gem")
     fun check(tell: Boolean = false) {
         checking = false
         available = null

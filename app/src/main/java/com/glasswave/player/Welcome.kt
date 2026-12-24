@@ -17,7 +17,6 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,7 +49,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlin.math.PI
@@ -207,6 +205,6 @@ private fun GlassOrb(accent: Color, modifier: Modifier) {
             )
             drawCircle(Color.White.copy(alpha = 0.06f), size.minDimension / 2 - 3.dp.toPx())
         }
-        Image(painterResource(R.drawable.ic_foreground), null, Modifier.size(150.dp))
+        GemLogo(150.dp, 36.dp)
     }
 }
