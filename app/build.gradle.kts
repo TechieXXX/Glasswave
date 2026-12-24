@@ -9,11 +9,11 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.glasswave.player"
+        applicationId = "com.gem.music"
         minSdk = 26
         targetSdk = 35
         versionCode = 81
-        versionName = "0.18.45"
+        versionName = "0.18.45-gem1"
         // Only English text from libraries; keeps the APK small.
         resourceConfigurations += "en"
     }
