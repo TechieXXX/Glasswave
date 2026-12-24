@@ -12,8 +12,8 @@ android {
         applicationId = "com.gem.music"
         minSdk = 26
         targetSdk = 35
-        versionCode = 83
-        versionName = "1.0.1-gem"
+        versionCode = 84
+        versionName = "1.0.2-gem"
         // Only English text from libraries; keeps the APK small.
         resourceConfigurations += "en"
     }
